@@ -7,6 +7,7 @@ tags:
   - Unity
   - 2D
   - Card Game
+permalink: SpellDual/
 ---
 
 ![](/img/Images/6.png)

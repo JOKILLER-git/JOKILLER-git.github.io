@@ -7,6 +7,7 @@ tags:
   - Unity
   - 2D
   - Platformer
+permalink: PoemofBird/
 ---
 
 ![](/img/Images/33.png)

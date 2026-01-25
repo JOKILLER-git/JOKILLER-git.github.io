@@ -1,5 +1,5 @@
 ---
-title: about
+title: About
 date: 2025-12-17 00:59:31
 ---
 
@@ -19,6 +19,6 @@ From June to August 2025, I worked on our ambitious project Forbidden City Sega,
 
 Regarding map design, the technical team initially delivered an editing system that did not integrate well with Unity. It led to unexpected errors during the release of the first demo. Facing piles of coding documents, we managed to fix the problems in time. In retrospect, it occurred to me that the problem stemmed from overly large files resulting from implementation methods. As a planner, I needed to both understand programming and communicate effectively with the technical department.
 
-I am determined to keep exploring world-building through level and gameplay design. With a robust research underpinning, the MA in Game Design at the University of the Arts London appeals to me deeply. It will equip me with systemic design thinking for advanced game mechanics and system design. In terms of career, I aim first to accumulate experience across planning roles, and progress to a lead designer or producer. Ultimately, I aspire to establish a studio focused on indie games to bring joyful, memorable experiences through thoughtful design.
+I am committed to exploring world-building through level and gameplay design. With a solid foundation in research, further study in game design holds profound significance for me. It will equip me with systemic design thinking to tackle advanced game mechanics and system design. In terms of career progression, I plan to first accumulate experience across various planning roles and advance toward a lead designer or producer position. Ultimately, I aspire to establish a studio focused on indie games, delivering joyful and memorable experiences through thoughtful design.
 
 </div>

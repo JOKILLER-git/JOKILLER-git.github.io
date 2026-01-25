@@ -19,7 +19,7 @@ nav:
 
 menu:
   About: about/ || fas fa-user
-  Projects: categories/projects/ || fas fa-code
+  Projects: projects/ || fas fa-code
   Resume: resume/ || fas fa-file
 
 # --------------------------------------
@@ -121,7 +121,7 @@ post_meta:
     date_type: created
     # Choose: date / relative
     date_format: date
-    categories: true
+    categories: false
     tags: false
     label: true
   post:
@@ -131,7 +131,7 @@ post_meta:
     date_type: both
     # Choose: date / relative
     date_format: date
-    categories: true
+    categories: false
     tags: true
     label: true
 
@@ -291,9 +291,9 @@ aside:
       link: https://github.com/xxxxxx
   card_announcement:
     enable: true
-    content: If you could give me the opportunity to study at your school, I would be extremely grateful.
+    content: I hope to convey hope and happiness to people through the art form of video games.
   card_recent_post:
-    enable: true
+    enable: false
     # If set 0 will show all
     limit: 5
     # Sort: date / updated
@@ -307,7 +307,7 @@ aside:
     storage: 10
     avatar: true
   card_categories:
-    enable: true
+    enable: false
     # If set 0 will show all
     limit: 8
     # Choose: none / true / false
@@ -394,7 +394,7 @@ darkmode:
 rightside_scroll_percent: false
 
 # Don't modify the following settings unless you know how they work
-# Choose: readmode,translate,darkmode,hideAside,toc,chat,comment
+# Choose: readmode,translate,darkmode,hideAside,toc,chat,comment,go-home
 # Don't repeat the same value
 rightside_item_order:
   enable: false

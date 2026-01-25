@@ -7,6 +7,7 @@ tags:
   - Unity
   - 3D
   - Parkour
+permalink: GlyphRunner/
 ---
 
 ![](/img/Images/23.png)

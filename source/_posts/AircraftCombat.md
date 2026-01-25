@@ -7,6 +7,7 @@ tags:
   - Pygame
   - 2D
   - Flight Shooting 
+permalink: AircraftCombat/
 ---
 
 ![](/img/Images/39.png)
