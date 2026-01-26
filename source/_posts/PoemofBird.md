@@ -12,8 +12,6 @@ permalink: PoemofBird/
 
 ![](/img/Images/33.png)
 
-![](/img/Images/34.png)
-
 ![](/img/Images/35.png)
 
 ![](/img/Images/36.png)
