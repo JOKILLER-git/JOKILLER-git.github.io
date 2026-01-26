@@ -39,7 +39,7 @@ layout: home
 
   <div>
     <a href="/resume/" style="display:block;padding:30px;border:2px solid #ddd;border-radius:8px;text-align:center;text-decoration:none;color:#333;font-size:1.5em;">
-      <h3>Resume</h3><p>查看详情</p>
+      <h3>Resume</h3><p>我的简历</p>
     </a>
   </div>
 
