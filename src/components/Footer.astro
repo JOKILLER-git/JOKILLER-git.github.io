@@ -1,0 +1,20 @@
+---
+import { useT, type Lang } from '../i18n/ui';
+import { getProfile } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const me = await getProfile();
+---
+<footer class="container">
+  <span>© {new Date().getFullYear()} {lang === 'zh' ? me.name.zh : (me.name.en ?? me.name.zh)}</span>
+  <span class="links">
+    {me.email && <a href={`mailto:${me.email}`}>{me.email}</a>}
+    {me.socials.map((s) => <a href={s.url} rel="noopener" target="_blank">{s.label}</a>)}
+  </span>
+  <span class="muted">{t('footer.built')}</span>
+</footer>
+<style>
+  footer { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; padding-block: 32px 48px; border-top: 1px solid var(--line); margin-top: 40px; font-size: 0.9rem; color: var(--muted); }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; }
+</style>

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { localePath, pick, type Lang } from '../i18n/ui';
+import { projectCover } from '../lib/images';
+interface Props { project: CollectionEntry<'projects'>; lang: Lang; eager?: boolean }
+const { project, lang, eager = false } = Astro.props;
+const p = project.data;
+const cover = projectCover(project.id, p.cover);
+const title = pick(p.title, lang)!;
+const tagline = pick(p.tagline, lang);
+---
+<a class="card" href={localePath(lang, `/projects/${project.id}/`)}>
+  {cover && <Image src={cover.src} alt={title} widths={[480, 800, 1200]} sizes="(max-width: 720px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />}
+  <div class="body">
+    <h3>{title}</h3>
+    {tagline && <p class="muted">{tagline}</p>}
+    <ul class="tags">{[p.engine, ...p.genre].filter(Boolean).map((g) => <li class="tag">{g}</li>)}</ul>
+  </div>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; transition: transform 0.2s, border-color 0.2s; }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); color: inherit; }
+  .card img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; height: auto; }
+  .body { padding: 18px 20px 20px; }
+  h3 { font-size: 1.3rem; margin-bottom: 0.3em; }
+  p { font-size: 0.95rem; margin-bottom: 0.8em; }
+</style>

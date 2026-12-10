@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Gallery from '../../../components/Gallery.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import { localeParamsList, localePath, pick, useT, type Lang } from '../../../i18n/ui';
+import { getProjects } from '../../../lib/data';
+import { projectCover, projectImages } from '../../../lib/images';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return localeParamsList().flatMap(({ params, props }) =>
+    projects.map((project) => ({ params: { ...params, slug: project.id }, props: { ...props, project } })),
+  );
+}
+const { lang, project } = Astro.props as { lang: Lang; project: Awaited<ReturnType<typeof getProjects>>[number] };
+const t = useT(lang);
+const p = project.data;
+const title = pick(p.title, lang)!;
+const tagline = pick(p.tagline, lang);
+const role = pick(p.role, lang);
+const highlights = pick(p.highlights, lang) ?? [];
+const cover = projectCover(project.id, p.cover);
+const gallery = projectImages(project.id).filter((i) => i.file !== cover?.file);
+
+// 长文：优先当前语言，没有就用中文
+const writeups = await getCollection('writeups');
+const doc = writeups.find((w) => w.id === `${project.id}/${lang}`) ?? writeups.find((w) => w.id === `${project.id}/zh`);
+const Content = doc ? (await render(doc)).Content : null;
+---
+<Base lang={lang} title={title} description={tagline} image={cover?.src.src}>
+  <article class="container section">
+    <a class="back" href={localePath(lang, '/projects/')}>← {t('project.back')}</a>
+    <header class="head">
+      <h1>{title}</h1>
+      {tagline && <p class="lead muted">{tagline}</p>}
+      <dl class="meta">
+        {role && <div><dt>{t('project.role')}</dt><dd>{role}</dd></div>}
+        {p.engine && <div><dt>{t('project.engine')}</dt><dd>{p.engine}</dd></div>}
+        {p.year && <div><dt>{t('project.year')}</dt><dd>{p.year}</dd></div>}
+      </dl>
+      <ul class="tags">{p.genre.map((g) => <li class="tag">{g}</li>)}</ul>
+    </header>
+
+    {(p.youtube || p.bilibili)
+      ? <VideoEmbed lang={lang} youtube={p.youtube} bilibili={p.bilibili} title={title} />
+      : cover && <Image class="cover" src={cover.src} alt={title} widths={[800, 1600]} sizes="100vw" loading="eager" />}
+
+    {highlights.length > 0 && (
+      <section class="block">
+        <h2>{t('project.highlights')}</h2>
+        <ul class="hl">{highlights.map((h) => <li>{h}</li>)}</ul>
+      </section>
+    )}
+
+    {Content && <section class="block prose"><Content /></section>}
+
+    {gallery.length > 0 && (
+      <section class="block">
+        <h2>{t('project.gallery')}</h2>
+        <Gallery images={(p.youtube || p.bilibili) && cover ? [cover, ...gallery] : gallery} title={title} />
+      </section>
+    )}
+
+    {p.links.length > 0 && (
+      <section class="block">
+        <h2>{t('project.links')}</h2>
+        <div class="links">{p.links.map((l) => <a class="btn ghost" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>
+      </section>
+    )}
+  </article>
+</Base>
+<style>
+  .back { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+  .head { margin: 20px 0 32px; }
+  .lead { font-size: 1.15rem; max-width: 60ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 16px 0; }
+  .meta dt { font-size: 0.8rem; color: var(--muted); }
+  .meta dd { margin: 0; font-weight: 600; }
+  .cover { width: 100%; height: auto; border-radius: var(--radius); }
+  .block { margin-top: clamp(32px, 6vw, 56px); }
+  .hl { padding-left: 1.2em; max-width: 72ch; }
+  .hl li { margin-bottom: 0.5em; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>

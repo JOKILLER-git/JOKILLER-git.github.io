@@ -1,13 +1,8 @@
 ---
 title: About
-date: 2025-12-17 00:59:31
 ---
 
-<h1 style="font-size:32px;margin-bottom:0.5em">Personal Statement</h1>
-
-![](/img/Images/4.png)
-
-<div style="font-size:18px">
+## Personal Statement
 
 The game scenes reflecting elegant architecture always fascinate me, conveying hope and faith that convince me that noble aspects of humanity exist. It is my ardent passion and aspiration to delve into this captivating medium for future studies.
 
@@ -21,4 +16,3 @@ Regarding map design, the technical team initially delivered an editing system t
 
 I am committed to exploring world-building through level and gameplay design. With a solid foundation in research, further study in game design holds profound significance for me. It will equip me with systemic design thinking to tackle advanced game mechanics and system design. In terms of career progression, I plan to first accumulate experience across various planning roles and advance toward a lead designer or producer position. Ultimately, I aspire to establish a studio focused on indie games, delivering joyful and memorable experiences through thoughtful design.
 
-</div>

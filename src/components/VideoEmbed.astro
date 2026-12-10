@@ -1,0 +1,28 @@
+---
+import { useT, type Lang } from '../i18n/ui';
+import { pickVideos } from '../lib/video';
+interface Props { lang: Lang; youtube?: string; bilibili?: string; title: string }
+const { lang, youtube, bilibili, title } = Astro.props;
+const t = useT(lang);
+const videos = pickVideos(lang, youtube, bilibili);
+const main = videos[0];
+---
+{main && (
+  <figure class="video">
+    <div class="frame">
+      <iframe src={main.embed} title={title} loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <figcaption class="muted">
+      {t('project.videoBlocked')}
+      {videos.map((v) => <a href={v.page} target="_blank" rel="noopener">{v.provider === 'bilibili' ? 'Bilibili' : 'YouTube'} ↗</a>)}
+    </figcaption>
+  </figure>
+)}
+<style>
+  .video { margin: 0; }
+  .frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  figcaption { font-size: 0.85rem; margin-top: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+</style>

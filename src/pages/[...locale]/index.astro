@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { localeParamsList, localePath, pick, useT, type Lang } from '../../i18n/ui';
+import { getProfile, getProjects } from '../../lib/data';
+
+export function getStaticPaths() {
+  return localeParamsList();
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const me = await getProfile();
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+---
+<Base lang={lang}>
+  <section class="container hero">
+    <p class="eyebrow">{pick(me.headline, lang)}</p>
+    <h1>{pick(me.name, lang)}</h1>
+    <p class="lead">{pick(me.intro, lang)}</p>
+    <div class="cta">
+      <a class="btn" href={localePath(lang, '/projects/')}>{t('nav.projects')} →</a>
+      <a class="btn ghost" href={localePath(lang, '/resume/')}>{t('nav.resume')}</a>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="head">
+      <h2>{t('home.featured')}</h2>
+      <a href={localePath(lang, '/projects/')}>{t('home.allProjects')} →</a>
+    </div>
+    <div class="grid">
+      {featured.map((p, i) => <ProjectCard project={p} lang={lang} eager={i < 2} />)}
+    </div>
+  </section>
+
+  {me.experience.length > 0 && (
+    <section class="container section">
+      <h2>{t('home.experience')}</h2>
+      <ol class="timeline">
+        {me.experience.map((e) => (
+          <li>
+            <span class="period muted">{e.period}</span>
+            <div>
+              <h3>{pick(e.role, lang)}</h3>
+              <p class="org">{pick(e.org, lang)}</p>
+              {e.detail && <p class="muted">{pick(e.detail, lang)}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+</Base>
+<style>
+  .hero { padding-block: clamp(56px, 12vw, 140px) clamp(24px, 5vw, 48px); }
+  .lead { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 40ch; color: var(--muted); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .head h2 { margin: 0; }
+  .head a { text-decoration: none; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  .timeline li { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 0 0 28px 24px; position: relative; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .timeline h3 { font-size: 1.1rem; margin-bottom: 0.2em; }
+  .org { margin-bottom: 0.3em; font-weight: 500; }
+  @media (max-width: 720px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+</style>

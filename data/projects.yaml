@@ -1,0 +1,73 @@
+# 作品列表：一个 "- id:" 就是一个作品，网站按 order 从小到大排序。
+# 改完保存并推送到 GitHub，网站会在一两分钟内自动更新。
+#
+# 字段说明
+#   id        网址名，也是图片文件夹名 src/assets/projects/<id>/
+#   order     排序，数字越小越靠前
+#   featured  true 时出现在首页精选
+#   hidden    true 时暂时不在网站上显示
+#   title / tagline / role / highlights   zh 中文，en 英文（英文不填时显示中文）
+#   cover     封面图文件名，不填就用文件夹里的第一张
+#   bilibili  B 站视频链接或 BV 号；中文页面优先显示
+#   youtube   YouTube 链接；英文页面优先显示
+#   links     其他链接，如 itch.io、Steam、GitHub
+
+- id: spell-dual
+  order: 1
+  featured: true
+  year: ""
+  engine: Unity
+  genre: [2D, Card Game]
+  title: { zh: 咒语对决, en: Spell Dual }
+  tagline: { zh: "", en: "" }
+  role: { zh: "", en: "" }
+  highlights: { zh: [], en: [] }
+  cover: 6.png
+  youtube: https://youtu.be/ICaOlIV84fc
+  bilibili: ""
+  links: []
+
+- id: glyph-runner
+  order: 2
+  featured: true
+  year: ""
+  engine: Unity
+  genre: [3D, Parkour]
+  title: { zh: 符文跑者, en: Glyph Runner }
+  tagline: { zh: "", en: "" }
+  role: { zh: "", en: "" }
+  highlights: { zh: [], en: [] }
+  cover: 23.png
+  youtube: https://youtu.be/Vaq4xqUOpCg
+  bilibili: ""
+  links: []
+
+- id: poem-of-bird
+  order: 3
+  featured: true
+  year: ""
+  engine: Unity
+  genre: [2D, Platformer]
+  title: { zh: 鸟之诗, en: Poem of Bird }
+  tagline: { zh: "", en: "" }
+  role: { zh: "", en: "" }
+  highlights: { zh: [], en: [] }
+  cover: 33.png
+  youtube: https://youtu.be/oJFMEgYfXiA
+  bilibili: ""
+  links: []
+
+- id: aircraft-combat
+  order: 4
+  featured: false
+  year: ""
+  engine: Pygame
+  genre: [2D, Flight Shooting]
+  title: { zh: 飞机大战, en: Aircraft Combat }
+  tagline: { zh: "", en: "" }
+  role: { zh: "", en: "" }
+  highlights: { zh: [], en: [] }
+  cover: 39.png
+  youtube: https://youtube.com/shorts/fHeZXBNNJMI
+  bilibili: ""
+  links: []

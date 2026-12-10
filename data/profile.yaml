@@ -1,0 +1,32 @@
+# 个人信息、技能、经历。结构同 projects.yaml：zh 中文，en 英文。
+- id: me
+  name: { zh: 张启晨, en: Qichen Zhang }
+  headline: { zh: 游戏策划, en: Game Designer }
+  intro:
+    zh: 北京理工大学软件工程本科，专注关卡与玩法设计，希望通过世界观与系统设计带给玩家难忘的体验。
+    en: Software Engineering undergraduate at Beijing Institute of Technology, focused on level and gameplay design and on building worlds players remember.
+  email: ""
+  location: { zh: 北京, en: Beijing }
+  socials: []
+  skills:
+    - group: { zh: 引擎与工具, en: Engines & Tools }
+      items: [Unity, Pygame, Aseprite]
+  experience:
+    - period: "2025.06 – 2025.08"
+      org: { zh: Maple Leaf Studio, en: Maple Leaf Studio }
+      role: { zh: 游戏策划 · 紫禁城沙盒项目, en: Game Designer · Forbidden City sandbox project }
+      detail:
+        zh: 参与 3D 紫禁城沙盒游戏的关卡与地图设计，协调美术与程序解决镜头遮挡、地图编辑器与 Unity 集成等问题。
+        en: Worked on level and map design for a 3D Forbidden City sandbox game, coordinating art and engineering on camera occlusion and map-editor integration with Unity.
+    - period: "2024 –"
+      org: { zh: Maple Leaf Studio, en: Maple Leaf Studio }
+      role: { zh: 剧本策划 · 《Realm of Ink》, en: Script Writer · Realm of Ink }
+      detail:
+        zh: 与技术同学共同撰写 Roguelite 游戏《Realm of Ink》的剧本，该作已在 Steam 上线。
+        en: Co-wrote scripts for Realm of Ink, a Roguelite released on Steam.
+    - period: "2023 –"
+      org: { zh: Moyu Game Club, en: Moyu Game Club }
+      role: { zh: 社团成员, en: Member }
+      detail:
+        zh: 组织 Unity、Aseprite 与像素美术分享会，并举办 Game Jam。
+        en: Ran seminars on Unity, Aseprite and pixel art, and organised a Game Jam.
