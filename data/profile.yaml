@@ -9,8 +9,12 @@
   location: { zh: 北京, en: Beijing }
   socials: []
   skills:
-    - group: { zh: 引擎与工具, en: Engines & Tools }
-      items: [Unity, Pygame, Aseprite]
+    - group: { zh: 设计, en: Design }
+      items: [关卡设计 Level Design, 卡牌与桌游 Tabletop, 数值平衡 Balancing, 世界观 Worldbuilding]
+    - group: { zh: 引擎与编程, en: Engines & Code }
+      items: [Unity, Godot, C#, GDScript, Python, Pygame]
+    - group: { zh: 美术与 AI 工具, en: Art & AI Tools }
+      items: [Aseprite, ChatGPT / OpenAI Image, Seedance（即梦）, ComfyUI, 剪映 CapCut]
   experience:
     - period: "2025.06 – 2025.08"
       org: { zh: Maple Leaf Studio, en: Maple Leaf Studio }

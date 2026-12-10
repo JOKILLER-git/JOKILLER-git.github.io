@@ -6,16 +6,139 @@
 #   order     排序，数字越小越靠前
 #   featured  true 时出现在首页精选
 #   hidden    true 时暂时不在网站上显示
+#   type      game 电子游戏 · tabletop 桌游 · visual 视觉开发 · research 研究分析
+#   course    来源课程；team 个人 / 小组
 #   title / tagline / role / highlights   zh 中文，en 英文（英文不填时显示中文）
 #   cover     封面图文件名，不填就用文件夹里的第一张
 #   bilibili  B 站视频链接或 BV 号；中文页面优先显示
 #   youtube   YouTube 链接；英文页面优先显示
-#   links     其他链接，如 itch.io、Steam、GitHub
+#   links     其他链接，如 itch.io、Steam、GitHub；label 可写成 { zh, en }
+#   docs      可下载的文件，放在 public/docs/<id>/ 下，url 写 /docs/<id>/文件名
+#
+# 作品详情长文放在 src/content/projects/<id>/zh.md 和 en.md（可选）。
 
-- id: spell-dual
+# ───────────── 课程作品（2026 秋季学期） ─────────────
+
+- id: trans-antarctica
   order: 1
   featured: true
-  year: ""
+  type: tabletop
+  year: "2026"
+  engine: Tabletop
+  genre: [Card Game, Engine Building, Semi-Cooperative]
+  course: { zh: AP6401 游戏设计原理, en: AP6401 Principles of Game Design }
+  team: { zh: 个人作品, en: Solo project }
+  title: { zh: 穿越南极, en: Trans-Antarctica }
+  tagline:
+    zh: 以 1989–90 年国际横穿南极远征为背景的 4 人半合作引擎构筑卡牌桌游。玩家扮演远征背后的支援国家，一起推进远征，同时竞争国家声望。
+    en: A 4-player semi-cooperative engine-building card game set during the 1989–90 International Trans-Antarctica Expedition. Players are the home nations behind the expedition, pushing the route forward together while competing for national prestige.
+  role:
+    zh: 独立设计：规则、卡牌与数值、平衡模拟、美术规范与打印文件
+    en: "Solo designer: rules, cards and numbers, balance simulation, art direction and print files"
+  highlights:
+    zh:
+      - 同时出牌的读心博弈：四种行动卡同时揭示，选了某个行动的人执行进阶效果，其他人执行基础效果。
+      - 手牌既是建筑又是货币：建设卡要么建成、永久提升国家能力，要么弃掉用来支付建设成本。
+      - 统一的卡牌设计语法：后勤、工程、医疗、通讯四项能力分别对应补牌、减费、回收、声望四个效果族，玩家看能力就能猜到效果。
+      - 用自动对局模拟器做平衡：每组规则跑 1000 局，发现外交流派胜率高达 72%–78%；再用镜像对抗确认问题出在规则而不是 AI 参数，据此调整主导国奖励和事件补牌规则。
+      - 102 张建设卡、90 张事件卡和 10 个地图节点都集中在一张卡牌总表里，由脚本直接生成可打印的卡牌和地图。
+    en:
+      - "Simultaneous action selection: all four action cards are revealed at once. Whoever picked an action takes its advanced effect, everyone else takes the basic one."
+      - "Cards are both buildings and currency: a construction card either becomes a permanent ability or is discarded to pay for another building."
+      - "One card grammar: Logistics, Engineering, Medical and Communications each map to one effect family (draw, discount, recover, prestige), so players can read a card from its abilities."
+      - "Balanced with an automated game simulator: 1,000 games per rule set revealed that the diplomacy strategy won 72–78% of games. Mirror matches showed the rules, not the AI weights, were the cause, which led to changes in the lead-nation bonus and event refill."
+      - "102 construction cards, 90 events and 10 map nodes live in a single card master sheet; scripts render the print-and-play cards and board straight from it."
+  cover: 01-map.jpg
+  youtube: ""
+  bilibili: ""
+  links: []
+  docs:
+    - { label: { zh: 玩家规则书（中文）, en: Rulebook (Chinese) }, url: /docs/trans-antarctica/rulebook-zh.pdf }
+    - { label: { zh: 玩家规则书（英文）, en: Rulebook (English) }, url: /docs/trans-antarctica/rulebook-en.pdf }
+    - { label: { zh: 平衡报告（中文）, en: Balance report (Chinese) }, url: /docs/trans-antarctica/balance-report-zh.pdf }
+    - { label: { zh: 平衡报告（英文）, en: Balance report (English) }, url: /docs/trans-antarctica/balance-report-en.pdf }
+    - { label: { zh: 打印文件：卡牌, en: "Print & play: cards" }, url: /docs/trans-antarctica/print-cards-en.pdf }
+    - { label: { zh: 打印文件：地图与计分板, en: "Print & play: board" }, url: /docs/trans-antarctica/print-map-en.pdf }
+
+- id: the-art-of-weaving
+  order: 2
+  featured: true
+  type: game
+  year: "2026"
+  engine: Godot 4.7
+  genre: [Puzzle, Casual, 2D / 3D]
+  course: { zh: AP6412 技术与编程基础, en: AP6412 Foundation for Technology and Coding }
+  team: { zh: 小组作品（2 人）, en: Team of 2 }
+  title: { zh: The Art of Weaving, en: The Art of Weaving }
+  tagline:
+    zh: 一款安静、有手感的编织游戏：拖动毛线穿过线圈就织出一针，手势本身就是针法。
+    en: A calm, tactile knitting game where the gesture is the stitch.
+  role:
+    zh: 游戏概念与全部设计决策、每轮试玩与反馈、拆分任务指导 AI 实现并审核、Git 流程
+    en: Game concept and all design decisions, playtesting every iteration, directing and reviewing AI-implemented tasks, Git workflow
+  highlights:
+    zh:
+      - 手势即针法：毛线在织物后面时勾线织出下针，绕一圈到前面再勾线就是上针，和真实编织一致。
+      - 核心机制靠试玩找到：按钮选择上下压线的织布原型太枯燥，改成手势；“下压 = 上针”的手势别扭，又做了“绕线”和“拖工具”两套方案对比，最终选绕线。
+      - 几乎没有文字 UI：拉线开始游戏，剪刀重开或退出，拉下珠串展开晾衣绳选关，星级评价也是织出来的。
+      - 11 关从一针到花样的难度曲线，没有失败状态，错误可以用剪刀温和地修正。
+      - 规则层与表现层彻底分离，从 2D 版扩展到 3D 版时核心代码改动为 0（0 / 981 行），同一套 131 项流程测试在 2D 和 3D 上都能直接运行。
+    en:
+      - "The gesture is the stitch: hook the yarn while it is behind the fabric for a knit stitch; wrap it to the front first for a purl, just like real knitting."
+      - "The core mechanic came from playtesting: a loom prototype with over/under buttons was tedious, so we moved to gestures. A 'press down to purl' gesture felt awkward, so we built and compared two alternatives (wrapping vs. dragging a tool) and chose wrapping."
+      - "Almost no text UI: pull the yarn to start, cut it with scissors to restart or quit, pull a bead cord to unfold a clothesline level select, and earn stars knitted in yarn."
+      - "An 11-level curve from a single stitch to full patterns, with no failure state; mistakes are fixed gently with the scissors."
+      - "Rules and presentation are fully separated: going from the 2D to the 3D version changed 0 of 981 core lines, and the same 131 flow checks run unchanged on both."
+  cover: 01-title.jpg
+  youtube: ""
+  bilibili: ""
+  links:
+    - { label: GitHub, url: https://github.com/JOKILLER-git/TheArtOfWeaving }
+  docs: []
+
+- id: poem-of-bird-visual
+  order: 3
+  featured: true
+  type: visual
+  year: "2026"
+  engine: GenAI
+  genre: [Visual Development, Concept Trailer]
+  course: { zh: AP6414 AI 生成艺术, en: AP6414 AI Generative Art }
+  team: { zh: 个人作品, en: Solo project }
+  title: { zh: 鸟之诗：视觉开发与 AI 概念预告片, en: "Poem of Bird: Visual Development & AI Trailer" }
+  tagline:
+    zh: 为平台冒险游戏《鸟之诗》建立立体书风格的视觉圣经，再用生成式 AI 视频工具把这个纸艺世界做成一支约 39 秒的电影感概念预告片。
+    en: A pop-up storybook visual bible for the platformer Poem of Bird, brought to life as a 39-second cinematic concept trailer made with generative AI video tools.
+  role:
+    zh: AI 美术指导：视觉方向、角色与道具设定、提示词与迭代控制、预告片分镜、剪辑与音效
+    en: "AI art director: visual direction, character and prop sheets, prompting and iteration, trailer storyboard, editing and sound"
+  highlights:
+    zh:
+      - 视觉钩子：游戏舞台是一本立体书，纸艺城堡从书页中立起；角色和道具用贴纸风格（黑色内描边加白色外描边），和纸质场景区分开。
+      - 一套完整的设定：乌鸦三视图与表情、树枝武器的三级成长、三种橡果收集物和白色羽毛、场景、角色入场景插图和书本式 UI。
+      - 预告片 10 个镜头约 39 秒，情绪从好奇、紧张、揭示到收束；先手绘分镜，再为每个镜头制作首尾帧。
+      - 控制 AI 视频的四个方法：匹配首尾帧、从上一段视频提取真实尾帧、锁定裁切加局部编辑、在提示词里写清时间点和物理因果。
+      - 工具链：ChatGPT 与 OpenAI 图像生成做关键帧，即梦 Seedance 生成视频，剪映剪辑调速，Python 脚本合成音效。
+    en:
+      - "Visual hook: the game world is a pop-up book with paper castles rising from the pages; characters and props use a sticker treatment (black inner line, thick white outer border) to stand out from the paper sets."
+      - "A complete bible: crow turnaround and expressions, a branch weapon with three upgrade tiers, acorn collectibles and the white feather, environments, in-scene vignettes and a book-style UI."
+      - "A 10-shot, 39-second trailer moving from wonder to tension, revelation and closure, planned with hand-drawn storyboards before any generation."
+      - "Four ways to control AI video: matched first and last frames, real end frames extracted from the previous clip, locked crops with local edits, and prompts with timing cues and physical cause and effect."
+      - "Pipeline: ChatGPT and OpenAI image generation for keyframes, Seedance (Jimeng) for video, CapCut for editing and speed ramps, and Python-synthesised sound effects."
+  cover: 01-popup-castle.jpg
+  youtube: ""
+  bilibili: ""
+  links:
+    - { label: { zh: 原版《鸟之诗》（2024，Unity）, en: Original Poem of Bird (2024, Unity) }, url: /projects/poem-of-bird/ }
+  docs: []
+
+# ───────────── 早期作品 ─────────────
+
+- id: spell-dual
+  order: 4
+  featured: true
+  type: game
+  year: "2024"
   engine: Unity
   genre: [2D, Card Game]
   title: { zh: 咒语对决, en: Spell Dual }
@@ -28,8 +151,9 @@
   links: []
 
 - id: glyph-runner
-  order: 2
-  featured: true
+  order: 5
+  featured: false
+  type: game
   year: ""
   engine: Unity
   genre: [3D, Parkour]
@@ -43,9 +167,10 @@
   links: []
 
 - id: poem-of-bird
-  order: 3
-  featured: true
-  year: ""
+  order: 6
+  featured: false
+  type: game
+  year: "2024"
   engine: Unity
   genre: [2D, Platformer]
   title: { zh: 鸟之诗, en: Poem of Bird }
@@ -55,11 +180,13 @@
   cover: 33.png
   youtube: https://youtu.be/oJFMEgYfXiA
   bilibili: ""
-  links: []
+  links:
+    - { label: { zh: 2026 年视觉重制与 AI 预告片, en: 2026 visual redesign and AI trailer }, url: /projects/poem-of-bird-visual/ }
 
 - id: aircraft-combat
-  order: 4
+  order: 7
   featured: false
+  type: game
   year: ""
   engine: Pygame
   genre: [2D, Flight Shooting]
@@ -71,3 +198,50 @@
   youtube: https://youtube.com/shorts/fHeZXBNNJMI
   bilibili: ""
   links: []
+
+# ───────────── 研究与分析 ─────────────
+
+- id: meta-games-on-steam
+  order: 20
+  type: research
+  year: "2026"
+  genre: [Trend Analysis, Steam]
+  course: { zh: AP6415 游戏设计新兴趋势, en: AP6415 Emerging Trends in Game Design }
+  title: { zh: Steam 上的 Meta 游戏：趋势研究, en: "Meta Games on Steam: Trend Analysis" }
+  tagline:
+    zh: 研究 Meta 设计与不同基础玩法持续融合的趋势：以 UNDERTALE、ICEY、Doki Doki Literature Club、Inscryption、There Is No Game 五个案例论证，并分析受众、定价、营销与生命周期，预测未来三个月的走向。
+    en: "How self-referential 'meta' design keeps fusing with established genres on Steam, argued through UNDERTALE, ICEY, Doki Doki Literature Club, Inscryption and There Is No Game, with analysis of audience, pricing, marketing and lifecycle and a three-month forecast."
+  highlights:
+    zh:
+      - 把 Meta 手法拆成故事、规则、媒介三层，作为分析框架。
+      - 论点不是“Meta 游戏越来越多”，而是“不同开发者反复把 Meta 与 RPG、动作、视觉小说、卡牌构筑、点击冒险结合”，并明确样本能证明什么、不能证明什么。
+      - 从生命周期解释融合的价值：反转被玩家知道以后，角色与系统玩法（如 DDLC Plus、Kaycee's Mod）继续提供重玩理由。
+    en:
+      - "Splits meta techniques into three layers (story, rules, medium) and uses them as the analytical frame."
+      - "Argues a pattern, not a boom: different developers repeatedly pair meta design with RPG, action, visual novel, deck-building and point-and-click play, and states what the sample can and cannot prove."
+      - "Explains the fusion through lifecycle: once the twist is known, characters and systems (DDLC Plus, Kaycee's Mod) keep players coming back."
+  links: []
+  docs: []
+
+- id: jrpg-remake-market
+  order: 21
+  type: research
+  year: "2026"
+  genre: [Market Analysis, JRPG]
+  course: { zh: AP6415 游戏设计新兴趋势, en: AP6415 Emerging Trends in Game Design }
+  team: { zh: 个人作业, en: Individual assignment }
+  title: { zh: 经典 JRPG 授权重制的市场机会, en: "Licensed Remakes of Classic JRPGs: A Market Gap" }
+  tagline:
+    zh: 从“经典 JRPG 重制供给不足”的假设出发，用 Steam 数据和行业资料检验，最后修正为“沉睡二线 IP 的高品质授权重制”这一更窄的机会，并提出一个假想的《Breath of Fire III》重制方案。
+    en: "Starts from the hypothesis that classic JRPG remakes are undersupplied, tests it against Steam data and industry sources, narrows it to high-quality licensed remakes of dormant second-tier IPs, and proposes a hypothetical Breath of Fire III remake."
+  highlights:
+    zh:
+      - 研究推翻了最初的一半假设：需求确实大，但重制数量并不少；真正的缺口是品质与授权，小工作室的授权重制好评率只有 60%–79%，而做得好的外包重制能达到 94%。
+      - 区分 Steam 页面上的数据、估算（如按评论数推算销量）和个人推断，分别标注。
+      - 方案层面给出定位、定价（34.99 美元）、“原版模式 / 重制模式”可逐项开关的现代化选项、发行与获客策略，以及盈亏平衡估算。
+    en:
+      - "Half of the original hypothesis did not survive: demand is real, but remakes are not scarce. The gap is quality and licensing; small-studio licensed remakes sit at 60–79% positive while the best outsourced remake reached 94%."
+      - "Keeps observed data, estimates (such as review-based sales ranges) and personal inference clearly labelled."
+      - "The proposal covers positioning, a $34.99 price, an 'original vs. remake' mode with every modern convenience as a toggle, launch and audience strategy, and a break-even estimate."
+  links: []
+  docs: []

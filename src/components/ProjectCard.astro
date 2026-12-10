@@ -1,28 +1,36 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { localePath, pick, type Lang } from '../i18n/ui';
+import { localePath, pick, useT, type Lang } from '../i18n/ui';
 import { projectCover } from '../lib/images';
 interface Props { project: CollectionEntry<'projects'>; lang: Lang; eager?: boolean }
 const { project, lang, eager = false } = Astro.props;
+const t = useT(lang);
 const p = project.data;
 const cover = projectCover(project.id, p.cover);
 const title = pick(p.title, lang)!;
 const tagline = pick(p.tagline, lang);
+const tags = [p.engine, ...p.genre].filter((g) => g && g !== 'GenAI' && g !== 'Tabletop');
 ---
 <a class="card" href={localePath(lang, `/projects/${project.id}/`)}>
-  {cover && <Image src={cover.src} alt={title} widths={[480, 800, 1200]} sizes="(max-width: 720px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />}
+  {cover
+    ? <Image src={cover.src} alt={title} widths={[480, 800, 1200]} sizes="(max-width: 720px) 100vw, 50vw" loading={eager ? 'eager' : 'lazy'} />
+    : <div class="placeholder" aria-hidden="true"><span>{t(`type.${p.type}`)}</span></div>}
   <div class="body">
+    <p class="kind">{t(`type.${p.type}`)}{p.year && ` · ${p.year}`}</p>
     <h3>{title}</h3>
-    {tagline && <p class="muted">{tagline}</p>}
-    <ul class="tags">{[p.engine, ...p.genre].filter(Boolean).map((g) => <li class="tag">{g}</li>)}</ul>
+    {tagline && <p class="muted tagline">{tagline}</p>}
+    <ul class="tags">{tags.map((g) => <li class="tag">{g}</li>)}</ul>
   </div>
 </a>
 <style>
-  .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; transition: transform 0.2s, border-color 0.2s; }
+  .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; transition: transform 0.2s, border-color 0.2s; height: 100%; }
   .card:hover { transform: translateY(-3px); border-color: var(--accent); color: inherit; }
-  .card img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; height: auto; }
-  .body { padding: 18px 20px 20px; }
-  h3 { font-size: 1.3rem; margin-bottom: 0.3em; }
-  p { font-size: 0.95rem; margin-bottom: 0.8em; }
+  .card img, .placeholder { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; height: auto; }
+  .placeholder { display: grid; place-items: center; background: repeating-linear-gradient(135deg, var(--bg) 0 12px, var(--surface) 12px 24px); color: var(--muted); font-family: var(--font-serif); font-size: 1.3rem; }
+  .body { padding: 16px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .kind { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3em; font-weight: 600; }
+  h3 { font-size: 1.25rem; margin-bottom: 0.4em; }
+  .tagline { font-size: 0.92rem; margin-bottom: 0.9em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tags { margin-top: auto; }
 </style>

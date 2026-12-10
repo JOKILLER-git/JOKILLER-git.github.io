@@ -6,10 +6,12 @@ import { z } from 'astro/zod';
 const i18nText = z.object({ zh: z.string(), en: z.string().optional() });
 const i18nList = z.object({ zh: z.array(z.string()), en: z.array(z.string()).optional() });
 
-/**
- * 作品元数据：一行一个作品。将来由表格同步脚本生成 data/projects.yaml，
- * 所以字段尽量扁平、和表格列一一对应。
- */
+/** 链接文字可以只写一个字符串，也可以写 { zh, en }。 */
+const label = z.union([z.string(), i18nText]).transform((v) => (typeof v === 'string' ? { zh: v, en: v } : v));
+/** 外部链接（https://…）或站内文件（/docs/…）。 */
+const link = z.object({ label, url: z.string().regex(/^(https?:\/\/|\/)/, '链接要以 https:// 或 / 开头') });
+
+/** 作品元数据：data/projects.yaml，一个条目一个作品。 */
 const projects = defineCollection({
   loader: file('data/projects.yaml'),
   schema: z.object({
@@ -17,9 +19,13 @@ const projects = defineCollection({
     order: z.number().default(99),
     featured: z.boolean().default(false),
     hidden: z.boolean().default(false),
+    // 分类：game 电子游戏 · tabletop 桌游 · visual 视觉开发 · research 研究分析
+    type: z.enum(['game', 'tabletop', 'visual', 'research']).default('game'),
     year: z.string().optional(),
     engine: z.string().optional(),
     genre: z.array(z.string()).default([]),
+    course: i18nText.optional(), // 来源课程，如 AP6401 Principles of Game Design
+    team: i18nText.optional(), // 个人 / 小组（2 人）等
     title: i18nText,
     tagline: i18nText.optional(),
     role: i18nText.optional(),
@@ -27,7 +33,8 @@ const projects = defineCollection({
     cover: z.string().optional(), // 图片文件名，默认取文件夹里第一张
     youtube: z.string().optional(),
     bilibili: z.string().optional(),
-    links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    links: z.array(link).default([]),
+    docs: z.array(link).default([]), // 可下载的设计文档
   }),
 });
 

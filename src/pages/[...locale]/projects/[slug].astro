@@ -22,30 +22,43 @@ const tagline = pick(p.tagline, lang);
 const role = pick(p.role, lang);
 const highlights = pick(p.highlights, lang) ?? [];
 const cover = projectCover(project.id, p.cover);
-const gallery = projectImages(project.id).filter((i) => i.file !== cover?.file);
+const images = projectImages(project.id);
+const hasVideo = Boolean(p.youtube || p.bilibili);
+// 有视频时封面也放进图集；没有视频时封面单独大图展示
+const gallery = hasVideo ? images : images.filter((i) => i.file !== cover?.file);
+
+// 站内作品页链接跟随当前语言
+const href = (url: string) => (url.startsWith('/projects/') ? localePath(lang, url) : url);
+const external = (url: string) => /^https?:/.test(url);
 
 // 长文：优先当前语言，没有就用中文
 const writeups = await getCollection('writeups');
 const doc = writeups.find((w) => w.id === `${project.id}/${lang}`) ?? writeups.find((w) => w.id === `${project.id}/zh`);
 const Content = doc ? (await render(doc)).Content : null;
+const meta = [
+  { k: t('project.role'), v: role },
+  { k: t('project.course'), v: pick(p.course, lang) },
+  { k: t('project.team'), v: pick(p.team, lang) },
+  { k: t('project.engine'), v: p.engine && p.engine !== 'Tabletop' ? p.engine : undefined },
+  { k: t('project.year'), v: p.year },
+].filter((m) => m.v);
 ---
 <Base lang={lang} title={title} description={tagline} image={cover?.src.src}>
   <article class="container section">
     <a class="back" href={localePath(lang, '/projects/')}>← {t('project.back')}</a>
     <header class="head">
+      <p class="eyebrow">{t(`type.${p.type}`)}</p>
       <h1>{title}</h1>
       {tagline && <p class="lead muted">{tagline}</p>}
       <dl class="meta">
-        {role && <div><dt>{t('project.role')}</dt><dd>{role}</dd></div>}
-        {p.engine && <div><dt>{t('project.engine')}</dt><dd>{p.engine}</dd></div>}
-        {p.year && <div><dt>{t('project.year')}</dt><dd>{p.year}</dd></div>}
+        {meta.map((m) => <div><dt>{m.k}</dt><dd>{m.v}</dd></div>)}
       </dl>
       <ul class="tags">{p.genre.map((g) => <li class="tag">{g}</li>)}</ul>
     </header>
 
-    {(p.youtube || p.bilibili)
+    {hasVideo
       ? <VideoEmbed lang={lang} youtube={p.youtube} bilibili={p.bilibili} title={title} />
-      : cover && <Image class="cover" src={cover.src} alt={title} widths={[800, 1600]} sizes="100vw" loading="eager" />}
+      : cover && <Image class="cover" src={cover.src} alt={title} widths={[800, 1600]} sizes="(max-width: 1120px) 100vw, 1120px" loading="eager" />}
 
     {highlights.length > 0 && (
       <section class="block">
@@ -54,19 +67,34 @@ const Content = doc ? (await render(doc)).Content : null;
       </section>
     )}
 
-    {Content && <section class="block prose"><Content /></section>}
-
     {gallery.length > 0 && (
       <section class="block">
         <h2>{t('project.gallery')}</h2>
-        <Gallery images={(p.youtube || p.bilibili) && cover ? [cover, ...gallery] : gallery} title={title} />
+        <Gallery images={gallery} title={title} />
+      </section>
+    )}
+
+    {Content && <section class="block prose"><Content /></section>}
+
+    {p.docs.length > 0 && (
+      <section class="block">
+        <h2>{t('project.docs')}</h2>
+        <ul class="docs">
+          {p.docs.map((d) => <li><a href={d.url} target="_blank" rel="noopener">{pick(d.label, lang)} <span class="muted">PDF ↓</span></a></li>)}
+        </ul>
       </section>
     )}
 
     {p.links.length > 0 && (
       <section class="block">
         <h2>{t('project.links')}</h2>
-        <div class="links">{p.links.map((l) => <a class="btn ghost" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>
+        <div class="links">
+          {p.links.map((l) => (
+            <a class="btn ghost" href={href(l.url)} {...(external(l.url) ? { target: '_blank', rel: 'noopener' } : {})}>
+              {pick(l.label, lang)}{external(l.url) ? ' ↗' : ' →'}
+            </a>
+          ))}
+        </div>
       </section>
     )}
   </article>
@@ -74,13 +102,16 @@ const Content = doc ? (await render(doc)).Content : null;
 <style>
   .back { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
   .head { margin: 20px 0 32px; }
-  .lead { font-size: 1.15rem; max-width: 60ch; }
-  .meta { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 16px 0; }
+  .lead { font-size: 1.15rem; max-width: 62ch; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, max-content)); gap: 12px 40px; margin: 20px 0; }
   .meta dt { font-size: 0.8rem; color: var(--muted); }
-  .meta dd { margin: 0; font-weight: 600; }
-  .cover { width: 100%; height: auto; border-radius: var(--radius); }
+  .meta dd { margin: 0; font-weight: 600; max-width: 42ch; }
+  .cover { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
   .block { margin-top: clamp(32px, 6vw, 56px); }
   .hl { padding-left: 1.2em; max-width: 72ch; }
-  .hl li { margin-bottom: 0.5em; }
+  .hl li { margin-bottom: 0.6em; }
+  .docs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+  .docs a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; background: var(--surface); }
+  .docs a:hover { border-color: var(--accent); }
   .links { display: flex; gap: 12px; flex-wrap: wrap; }
 </style>
